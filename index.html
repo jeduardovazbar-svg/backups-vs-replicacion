@@ -12,6 +12,8 @@
             --secondary: #10b981;
             --danger: #ef4444;
             --card-bg: #1e293b;
+            --chat-leo: #334155;
+            --chat-sara: #1e3a8a;
         }
 
         * {
@@ -125,13 +127,83 @@
             color: var(--secondary);
         }
 
+        /* Interactive Story (Chat) */
+        .story-container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            border-left: 4px solid #8b5cf6;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 400px;
+        }
+
+        .chat-header {
+            text-align: center;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 1rem;
+            border-radius: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: popIn 0.4s ease-out forwards;
+        }
+
+        .msg-leo {
+            background-color: var(--chat-leo);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .msg-sara {
+            background-color: var(--chat-sara);
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .msg-system {
+            background-color: transparent;
+            align-self: center;
+            color: #94a3b8;
+            font-style: italic;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px dashed #475569;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .msg b {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
         /* Interactive Simulator */
         .simulator {
             background-color: var(--card-bg);
             padding: 3rem;
             border-radius: 1rem;
             text-align: center;
-            margin-top: 2rem;
             border: 2px dashed #475569;
         }
 
@@ -158,17 +230,22 @@
             font-size: 1.2rem;
             font-weight: bold;
             color: white;
-            background-color: var(--danger);
+            background-color: var(--primary);
             border: none;
             border-radius: 0.5rem;
             cursor: pointer;
             transition: background 0.3s ease, transform 0.1s ease;
+            margin-top: 1rem;
         }
 
-        .btn:hover { background-color: #dc2626; }
+        .btn:hover { background-color: #2563eb; }
         .btn:active { transform: scale(0.95); }
-        .btn-reset { background-color: var(--primary); margin-top: 1rem;}
-        .btn-reset:hover { background-color: #2563eb; }
+        
+        .btn-danger { background-color: var(--danger); }
+        .btn-danger:hover { background-color: #dc2626; }
+        
+        .btn-success { background-color: var(--secondary); }
+        .btn-success:hover { background-color: #059669; }
 
         /* Animation Classes */
         .hidden {
@@ -190,6 +267,11 @@
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         @keyframes bounce {
@@ -223,7 +305,6 @@
                     <li><strong>Métrica:</strong> RPO (Recovery Point Objective) - Cuántos datos toleras perder.</li>
                     <li><strong>Objetivo:</strong> Recuperación ante desastres y corrupción humana.</li>
                     <li><strong>Naturaleza:</strong> Histórica / Point-in-time.</li>
-                    <li><strong>Almacenamiento:</strong> Externo (S3, Discos en frío).</li>
                 </ul>
             </div>
             
@@ -234,17 +315,32 @@
                     <li><strong>Métrica:</strong> RTO (Recovery Time Objective) - Cuánto tiempo toleras estar offline.</li>
                     <li><strong>Objetivo:</strong> Alta disponibilidad (High Availability).</li>
                     <li><strong>Naturaleza:</strong> En vivo / Tiempo real.</li>
-                    <li><strong>Almacenamiento:</strong> Servidores activos e interconectados.</li>
                 </ul>
             </div>
         </div>
     </section>
 
     <section>
-        <h2 class="section-title hidden">Actividad Interactiva</h2>
+        <h2 class="section-title hidden">El Caso de DataCorp</h2>
+        
+        <div class="story-container hidden">
+            <div class="chat-header">
+                <h3>💬 Chat de Ingeniería: Incidente Crítico</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem;">Participantes: Leo (Dev Junior) y Sara (Tech Lead)</p>
+            </div>
+            
+            <div class="chat-box" id="chat-box">
+                </div>
+            
+            <button class="btn" id="btn-next-story" onclick="advanceStory()">Siguiente mensaje ⏭️</button>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title hidden">Simulador Interactivo</h2>
         <div class="simulator hidden">
-            <h3>Simulador de Crisis: El comando fatal</h3>
-            <p style="margin-bottom: 2rem; color: #94a3b8;">Un desarrollador acaba de ejecutar <code>DELETE FROM usuarios;</code> sin la cláusula WHERE. Veamos qué pasa.</p>
+            <h3>Ahora inténtalo tú</h3>
+            <p style="margin-bottom: 2rem; color: #94a3b8;">Observa cómo los servidores reaccionan ante el comando destructivo de Leo.</p>
             
             <div class="server-grid">
                 <div class="server" id="srv-master">
@@ -261,22 +357,17 @@
                 </div>
             </div>
 
-            <button class="btn" id="btn-destroy" onclick="simulateDisaster()">Ejecutar DELETE sin WHERE</button>
+            <button class="btn btn-danger" id="btn-destroy" onclick="simulateDisaster()">Ejecutar DELETE sin WHERE</button>
             <br>
-            <button class="btn btn-reset" id="btn-reset" style="display: none;" onclick="resetSimulator()">Restaurar desde Backup</button>
+            <button class="btn btn-success" id="btn-reset" style="display: none;" onclick="resetSimulator()">Restaurar desde Backup</button>
             
             <p id="sim-message" style="margin-top: 2rem; font-size: 1.2rem; font-weight: bold;"></p>
         </div>
     </section>
 
     <script>
-        // Animaciones al hacer scroll usando IntersectionObserver
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
+        // Animaciones al hacer scroll
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
         const observer = new IntersectionObserver((entries, observer) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -285,16 +376,66 @@
                 }
             });
         }, observerOptions);
-
         document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
 
-        // Lógica del simulador interactivo
-        function simulateDisaster() {
-            // El maestro pierde los datos
-            document.getElementById('data-master').innerHTML = '⚠️ 0 Registros';
-            document.getElementById('srv-master').style.backgroundColor = '#7f1d1d'; // Rojo
+        // ---- Lógica de la Historia Interactiva ----
+        const storySteps = [
+            { type: 'system', text: 'Viernes, 4:55 PM. Faltan 5 minutos para salir...' },
+            { type: 'leo', text: '¡Hola Sara! Ya terminé de limpiar los usuarios de prueba. Ejecuté el comando DELETE en producción.' },
+            { type: 'sara', text: 'Hola Leo. Excelente. ¿Pusiste la cláusula WHERE user_type="test", verdad?' },
+            { type: 'leo', text: 'Eh... ¿WHERE? Oh, no. Solo escribí DELETE FROM usuarios. 😰' },
+            { type: 'sara', text: '¡¿QUÉ?! Leo, acabas de borrar a TODOS los clientes reales.' },
+            { type: 'leo', text: '¡Perdóname! Pero no pasa nada, ¿cierto? ¡Tenemos el servidor de Replicación! Simplemente usemos ese.' },
+            { type: 'sara', text: 'No funciona así. La Replicación es en tiempo real. Tu comando DELETE se propagó instantáneamente a la réplica. Ambos servidores están vacíos.' },
+            { type: 'leo', text: '¡Oh Dios mío! Acabo de destruir la empresa. Adiós a mi trabajo. 😭' },
+            { type: 'sara', text: 'Respira, Leo. La replicación nos protege de fallas FÍSICAS (si un servidor se quema), pero propaga errores HUMANOS. Por eso SIEMPRE tenemos...' },
+            { type: 'sara', text: '...Backups diarios. Voy a descargar el backup de esta mañana para restaurar la tabla.' },
+            { type: 'system', text: '30 tensos minutos después...' },
+            { type: 'sara', text: 'Listo, datos restaurados al punto de las 8:00 AM. Solo perdimos los registros de hoy. Estuvimos cerca.' },
+            { type: 'leo', text: 'Lección aprendida: ¡La replicación no sustituye a los respaldos!' }
+        ];
+
+        let currentStep = 0;
+        
+        function advanceStory() {
+            if (currentStep >= storySteps.length) return;
             
-            // La réplica copia el error INMEDIATAMENTE
+            const chatBox = document.getElementById('chat-box');
+            const step = storySteps[currentStep];
+            const msgDiv = document.createElement('div');
+            
+            if (step.type === 'system') {
+                msgDiv.className = 'msg msg-system';
+                msgDiv.innerHTML = step.text;
+            } else {
+                msgDiv.className = `msg msg-${step.type}`;
+                const name = step.type === 'leo' ? '🧑‍💻 Leo (Junior)' : '👩‍💻 Sara (Tech Lead)';
+                msgDiv.innerHTML = `<b>${name}</b>${step.text}`;
+            }
+            
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Autoscroll hacia abajo
+            
+            currentStep++;
+            
+            if (currentStep >= storySteps.length) {
+                const btn = document.getElementById('btn-next-story');
+                btn.innerText = "¡Historia completada!";
+                btn.disabled = true;
+                btn.style.backgroundColor = "#475569";
+                btn.style.cursor = "default";
+            }
+        }
+
+        // Ejecutar el primer mensaje al cargar
+        advanceStory();
+
+
+        // ---- Lógica del Simulador (Sin Cambios) ----
+        function simulateDisaster() {
+            document.getElementById('data-master').innerHTML = '⚠️ 0 Registros';
+            document.getElementById('srv-master').style.backgroundColor = '#7f1d1d'; 
+            
             setTimeout(() => {
                 document.getElementById('data-replica').innerHTML = '⚠️ 0 Registros';
                 document.getElementById('srv-replica').style.backgroundColor = '#7f1d1d';
@@ -308,7 +449,6 @@
         }
 
         function resetSimulator() {
-            // Restaurar visuales
             document.getElementById('data-master').innerHTML = '📁 9,950 Registros (Restaurados)';
             document.getElementById('srv-master').style.backgroundColor = '#334155';
             
@@ -319,7 +459,7 @@
             document.getElementById('sim-message').style.color = '#10b981';
             
             document.getElementById('btn-reset').style.display = 'none';
-            // setTimeout para resetear por completo si se desea volver a jugar
+            
             setTimeout(() => {
                 document.getElementById('btn-destroy').style.display = 'inline-block';
                 document.getElementById('data-master').innerHTML = '📁 10,000 Registros';
